@@ -1,0 +1,35 @@
+# build output
+build/
+app/build/
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+
+# local machine config
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# signing material never goes in the repo
+*.keystore
+*.jks
+*.p12
+keystore.properties
+.env
+.dev.vars
+
+# logs and scratch files
+*.log
+tools-setup.log
+setup-tools.sh
+
+# upstream checkouts used while developing (see docs/PROCESS.md)
+ref-tinyasr/
+ref-verifier/
+ref-colab/
+
+# OS noise
+.DS_Store
+Thumbs.db

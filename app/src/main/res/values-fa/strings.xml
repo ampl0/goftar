@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Persian UI. Android picks this file when the phone's language is Persian,
+     and because the manifest sets supportsRtl every start/end layout mirrors
+     itself. The voice sheet also dictates in the phone's language by default
+     (see VoiceIme.systemLang). -->
+<resources>
+    <string name="app_name">گفتار</string>
+    <string name="app_tagline">دیکتهٔ آفلاین، زیرنویس و کیبورد صوتی</string>
+    <string name="ime_name">کیبورد صوتی گفتار</string>
+    <string name="ime_voice_subtype">ورودی صوتی</string>
+
+    <!-- sections -->
+    <string name="section_models">مدل و زبان</string>
+    <string name="section_transcribe">افزودن صدا یا ویدیو</string>
+    <string name="section_queue">صف</string>
+    <string name="section_result">متن و زیرنویس</string>
+    <string name="section_keyboard">کیبورد صوتی</string>
+    <string name="section_dictation">موتور دیکتهٔ گوشی</string>
+    <string name="section_settings">سرعت و حافظه</string>
+
+    <!-- actions -->
+    <string name="audio_file">صدا / ویدیو</string>
+    <string name="record">ضبط</string>
+    <string name="stop_recording">توقف</string>
+    <string name="live">زنده</string>
+    <string name="stop_live">توقف زنده</string>
+    <string name="import_models">وارد کردن مدل</string>
+    <string name="save_text">ذخیره</string>
+    <string name="share">اشتراک</string>
+    <string name="copy_text">کپی</string>
+    <string name="use_as_stt">انتخاب موتور گفتار گوشی</string>
+    <string name="enable_keyboard">فعال‌کردن کیبورد</string>
+    <string name="choose_keyboard">تغییر کیبورد</string>
+    <string name="remove_models">حذف مدل‌ها</string>
+    <string name="remove_models_message">بسته‌های نصب‌شده و silero_vad.onnx را از پوشهٔ برنامه حذف می‌کند.</string>
+    <string name="copy_log">کپی گزارش</string>
+    <string name="remove">حذف</string>
+    <string name="cancel">انصراف</string>
+    <string name="clear_finished">پاک‌کردن پایان‌یافته‌ها</string>
+    <string name="open">باز کردن</string>
+    <string name="delete">حذف</string>
+    <string name="retry">دوباره رونویسی کن</string>
+    <string name="export_txt">TXT</string>
+    <string name="export_srt">SRT</string>
+    <string name="export_srt_words">SRT کلمه‌ای</string>
+    <string name="export_vtt">VTT</string>
+    <string name="export_json">JSON</string>
+
+    <!-- empty / progress -->
+    <string name="loading_pack">بارگذاری %1$s…</string>
+    <string name="importing">وارد کردن %1$d فایل…</string>
+    <string name="empty_state">متن شما اینجا نمایش داده می‌شود.</string>
+    <string name="empty_queue">هنوز چیزی در صف نیست. یک فایل صوتی یا ویدیویی اضافه کنید یا یادداشتی ضبط کنید.</string>
+    <string name="copying_audio">افزودن به صف…</string>
+    <string name="transcribing">در حال رونویسی…</string>
+    <string name="recording">در حال ضبط…</string>
+    <string name="recording_empty">ضبط خالی بود</string>
+    <string name="live_starting">شروع حالت زنده…</string>
+    <string name="live_running">زنده — %1$s</string>
+    <string name="live_detecting">در حال تشخیص</string>
+    <string name="live_silent">زنده — تا حالا چیزی نشنیدم</string>
+    <string name="meta_live">جلسهٔ زنده</string>
+    <string name="meta_file">%1$s · %2$s · رمزگشایی %3$d م.ث · رونویسی %4$d م.ث</string>
+    <string name="meta_local">روی همین گوشی پردازش شد · چیزی ارسال نشد</string>
+    <string name="preparing">آماده‌سازی…</string>
+    <string name="status_done">انجام شد</string>
+    <string name="status_nothing">چیزی تشخیص داده نشد — زبان را بررسی کنید و مطمئن شوید صدا گفتار دارد</string>
+    <string name="status_no_packs">بسته‌ای نصب نیست — روی «وارد کردن مدل» بزنید</string>
+    <string name="status_no_models">مدلی نیست — یک بستهٔ .tzf و silero_vad.onnx وارد کنید</string>
+    <string name="status_no_vad">silero_vad.onnx موجود نیست — موتور به آن نیاز دارد</string>
+    <string name="status_models_ok">%1$s · VAD سالم</string>
+    <string name="models_removed">مدل‌ها حذف شدند</string>
+    <string name="error_prefix">خطا: %1$s</string>
+    <string name="mic_denied">دسترسی میکروفون رد شد</string>
+    <string name="err_no_pack">هیچ بستهٔ مدلی نصب نیست</string>
+    <string name="err_session">موتور نتوانست تشخیص‌گر را شروع کند</string>
+    <string name="queued_toast">به صف اضافه شد</string>
+    <string name="notification_denied">برای دیدن پیشرفت صف، اعلان‌ها را اجازه دهید</string>
+
+    <!-- results -->
+    <string name="copied">در حافظه کپی شد</string>
+    <string name="log_copied">گزارش در حافظه کپی شد</string>
+    <string name="saved">ذخیره شد</string>
+    <string name="imported">%1$d فایل وارد شد</string>
+    <string name="nothing_to_save">چیزی برای ذخیره نیست</string>
+    <string name="nothing_to_share">چیزی برای اشتراک نیست</string>
+    <string name="share_transcript">اشتراک متن</string>
+    <string name="share_export">اشتراک %1$s</string>
+
+    <!-- queue / notifications -->
+    <string name="channel_name">صف رونویسی</string>
+    <string name="channel_description">پیشرفت رونویسی صدا و ویدیوهای طولانی</string>
+    <string name="ready_title">متن آماده است</string>
+    <string name="failed_title">رونویسی ناموفق بود</string>
+    <string name="queue_active">%1$d در صف · %2$d انجام‌شده</string>
+    <string name="mode_fast">سریع</string>
+    <string name="mode_accurate">دقیق</string>
+    <string name="fast_label">حالت سریع — رمزگشایی حریص، پرش از سکوت</string>
+    <string name="fast_hint">حالت سریع هر پنجره را در یک گذر و بدون جست‌وجوی پرتویی رونویسی می‌کند؛ حالت دقیق از پرتو ۴ و پنجره‌های کوتاه‌تر استفاده می‌کند. هر دو کاملاً روی گوشی اجرا می‌شوند. صف ضریب زمان واقعی اندازه‌گیری‌شده (×RTF) را نشان می‌دهد.</string>
+    <string name="storage_hint">صف و متن‌ها در حافظهٔ خصوصی برنامه می‌مانند. هر کار پس از هر بخش، نقشه و کلماتش را ذخیره می‌کند، پس اگر برنامه بسته شود از همان‌جا ادامه می‌دهد، نه از اول.</string>
+
+    <!-- keyboard -->
+    <string name="keyboard_disabled">فعال نیست. تنظیمات ← سیستم ← زبان‌ها و ورودی ← صفحه‌کلید روی صفحه، «کیبورد صوتی tinyasr» را فعال کنید، بعد در هر کادر متنی به آن بروید.</string>
+    <string name="keyboard_enabled">فعال است. با کلید کره در هر کادر متنی به آن بروید.</string>
+    <string name="keyboard_security">اندروید برای صفحه‌کلیدهای شخص ثالث هشدار نشان می‌دهد. این یکی اجازهٔ شبکه ندارد و چیزی از گوشی خارج نمی‌شود.</string>
+    <string name="stt_hint">tinyasr را در فهرست انتخاب کنید. نصب‌بودن کافی نیست — باید انتخاب شود.</string>
+    <string name="stt_manual">تنظیمات ← سیستم ← زبان‌ها ← گفتار را باز کنید و tinyasr را انتخاب کنید</string>
+
+    <!-- IME -->
+    <string name="ime_talk">برای صحبت بزنید</string>
+    <string name="ime_talk_hint">روی میکروفون بزنید و صحبت کنید — دوباره بزنید تا کلمات درج شوند.</string>
+    <string name="ime_talking">در حال شنیدن…</string>
+    <string name="ime_speak_now">صحبت کنید</string>
+    <string name="ime_again">برای صحبت دوباره، روی میکروفون بزنید</string>
+    <string name="ime_mic">صحبت</string>
+    <string name="ime_keyboard_icon">بازگشت به کیبورد من</string>
+    <string name="ime_open_app">باز کردن برنامه</string>
+    <string name="ime_loading">بارگذاری مدل…</string>
+    <string name="ime_no_model">هنوز مدلی نیست — برای تنظیم روی چرخ‌دنده بزنید</string>
+    <string name="ime_permission">اجازهٔ میکروفون لازم است — برنامه را باز کنید</string>
+    <string name="ime_space">فاصله</string>
+    <string name="ime_enter">ورود</string>
+    <string name="ime_backspace">⌫</string>
+    <string name="ime_shift">⇧</string>
+    <string name="ime_symbols">\?123</string>
+    <string name="ime_letters">ABC</string>
+    <string name="ime_switch">⌨</string>
+    <string name="ime_hide">▾</string>
+    <string name="ime_keyboard_switch">ABC</string>
+    <string name="ime_language">زبان</string>
+
+    <!-- keyboard corrections & modes -->
+    <string name="ime_undo">لغو آخرین درج</string>
+    <string name="ime_delete_word">حذف آخرین کلمه</string>
+    <string name="ime_continuous">ادامهٔ شنیدن (خودکار)</string>
+    <string name="ime_undone">حذف شد</string>
+    <string name="ime_field_blocked">در این کادر ورودی صوتی خاموش است (گذرواژه یا خصوصی)</string>
+
+    <!-- model downloads -->
+    <string name="section_downloads">دانلود بستهٔ مدل</string>
+    <string name="downloads_hint">بسته‌ها از بخش انتشار پروژه می‌آیند. اندازه و SHA-256 هر دانلود پیش از استفاده بررسی می‌شود، پس فایل خراب هرگز در برنامه نمی‌نشیند.</string>
+    <string name="catalog_refresh">تازه‌سازی فهرست</string>
+    <string name="catalog_loading">دریافت فهرست مدل‌ها…</string>
+    <string name="catalog_failed">فهرست دریافت نشد: %1$s</string>
+    <string name="catalog_offline_build">این نسخه اجازهٔ شبکه ندارد. بستهٔ .tzf را دستی وارد کنید — پیوندها در README هست.</string>
+    <string name="catalog_empty">هنوز بسته‌ای منتشر نشده است.</string>
+    <string name="download">دانلود</string>
+    <string name="download_progress">%1$s · %2$d%%</string>
+    <string name="download_done">%1$s نصب شد</string>
+    <string name="download_failed">دانلود نشد: %1$s</string>
+    <string name="installed">نصب‌شده</string>
+    <string name="catalog_url">نشانی فهرست</string>
+    <string name="catalog_url_hint">خالی بگذارید تا فهرست داخلی استفاده شود؛ اگر بسته‌ها را جای دیگری میزبانی می‌کنید نشانی را بچسبانید.</string>
+    <string name="catalog_url_saved">نشانی فهرست ذخیره شد</string>
+
+    <!-- vocabulary -->
+    <string name="section_vocabulary">واژه‌نامه</string>
+    <string name="vocab_hint">در هر خط یک اصلاح، به شکل شنیده‌شده=درست. روی دیکته و متن‌ها اثر می‌گذارد.\nنمونه: tehran=تهران</string>
+    <string name="save_vocab">ذخیرهٔ واژه‌نامه</string>
+    <string name="vocab_saved">واژه‌نامه ذخیره شد</string>
+
+    <!-- setup / diagnostics -->
+    <string name="setup_title">راه‌اندازی کیبورد</string>
+    <string name="setup_mic">اجازهٔ میکروفون</string>
+    <string name="setup_models">بستهٔ مدل نصب شده</string>
+    <string name="setup_ime">کیبورد در تنظیمات فعال شده</string>
+    <string name="setup_selected">کیبورد انتخاب شده</string>
+    <string name="test_field_hint">اینجا کیبورد را امتحان کنید…</string>
+    <string name="diagnostics">تشخیص</string>
+    <string name="battery_exempt">در پس‌زمینه اجرا شود</string>
+    <string name="battery_hint">اندروید ممکن است صف طولانی را در بعضی گوشی‌ها متوقف کند. اجازهٔ اجرای بدون بهینه‌سازی باتری همان چیزی است که چند ساعت صدا را تمام می‌کند.</string>
+    <string name="battery_already">از قبل مجاز است</string>
+    <string name="battery_denied">در پنجرهٔ سیستم اجازه دهید</string>
+
+    <!-- caption review -->
+    <string name="caption_hint">برای شنیدن، روی یک خط بزنید</string>
+    <string name="play">پخش</string>
+    <string name="pause">توقف</string>
+    <string name="no_audio">فایل اصلی دیگر در دسترس نیست</string>
+
+    <!-- explainer -->
+    <string name="how_it_works">چگونه کار می‌کند</string>
+    <string name="about_text">
+        <b>فایل‌های طولانی</b> — رسانه به‌صورت جریانی روی دیسک رمزگشایی می‌شود و بعد به پنجره‌های هم‌راستا با سکوت تقسیم می‌شود. حافظه کم می‌ماند، پس چند ساعت صدا هم مشکلی ندارد.\n
+        <b>صف</b> — کارها در یک سرویس پیش‌زمینه اجرا می‌شوند؛ پیشرفت در اعلان دیده می‌شود. از برنامه بیرون بروید، ادامه می‌دهد.\n
+        <b>زیرنویس</b> — زمان‌بندی کلمات از خود موتور می‌آید، پس SRT، SRT کلمه‌ای، VTT و JSON با متن هم‌خوان هستند.\n
+        <b>کیبورد صوتی</b> — یک‌بار فعالش کنید، بعد در هر کادر متنی با متن زنده دیکته کنید.\n\n
+        بدون حساب؛ صدا و متن هیچ‌وقت از این گوشی خارج نمی‌شوند. شبکه فقط یک کار دارد: دریافت بستهٔ مدل از بخش انتشار پروژه وقتی خودتان روی «دانلود» بزنید.
+    </string>
+</resources>

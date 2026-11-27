@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- supportsSwitchingToNextInputMethod is required: without it the framework
+     silently ignores InputMethodService.switchToNextInputMethod(), which is why
+     a "back to my keyboard" key can do nothing at all. -->
+<input-method xmlns:android="http://schemas.android.com/apk/res/android"
+    android:settingsActivity="dev.goftar.app.MainActivity"
+    android:supportsSwitchingToNextInputMethod="true">
+    <subtype
+        android:label="@string/ime_voice_subtype"
+        android:imeSubtypeLocale=""
+        android:imeSubtypeMode="voice"
+        android:overridesImplicitlyEnabledSubtype="true" />
+</input-method>

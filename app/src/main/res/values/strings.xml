@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Goftar</string>
+    <string name="app_tagline">Offline dictation, captions and a voice keyboard</string>
+    <string name="ime_name">Goftar voice keyboard</string>
+    <!-- Shown after the IME name in a keyboard's voice input list. -->
+    <string name="ime_voice_subtype">voice input</string>
+
+    <!-- sections -->
+    <string name="section_models">Model &amp; language</string>
+    <string name="section_transcribe">Add audio or video</string>
+    <string name="section_queue">Queue</string>
+    <string name="section_result">Transcript &amp; captions</string>
+    <string name="section_keyboard">Voice keyboard</string>
+    <string name="section_dictation">Phone dictation engine</string>
+    <string name="section_settings">Speed &amp; storage</string>
+
+    <!-- actions -->
+    <string name="audio_file">Audio / video</string>
+    <string name="record">Record</string>
+    <string name="stop_recording">Stop</string>
+    <string name="live">Live</string>
+    <string name="stop_live">Stop live</string>
+    <string name="import_models">Import models</string>
+    <string name="save_text">Save</string>
+    <string name="share">Share</string>
+    <string name="copy_text">Copy</string>
+    <string name="use_as_stt">Choose phone speech engine</string>
+    <string name="enable_keyboard">Enable keyboard</string>
+    <string name="choose_keyboard">Switch keyboard</string>
+    <string name="remove_models">Remove models</string>
+    <string name="remove_models_message">Deletes the installed packs and silero_vad.onnx from the app folder.</string>
+    <string name="copy_log">Copy log</string>
+    <string name="remove">Remove</string>
+    <string name="cancel">Cancel</string>
+    <string name="clear_finished">Clear finished</string>
+    <string name="open">Open</string>
+    <string name="delete">Delete</string>
+    <string name="retry">Transcribe again</string>
+    <string name="export_txt">TXT</string>
+    <string name="export_srt">SRT</string>
+    <string name="export_srt_words">SRT words</string>
+    <string name="export_vtt">VTT</string>
+    <string name="export_json">JSON</string>
+
+    <!-- empty / progress -->
+    <string name="loading_pack">Loading %1$s…</string>
+    <string name="importing">Importing %1$d file(s)…</string>
+    <string name="empty_state">Your transcript will appear here.</string>
+    <string name="empty_queue">Nothing queued yet. Add an audio or video file, or record a note.</string>
+    <string name="copying_audio">Adding to the queue…</string>
+    <string name="transcribing">Transcribing…</string>
+    <string name="recording">Recording…</string>
+    <string name="recording_empty">the recording was empty</string>
+    <string name="live_starting">Starting live…</string>
+    <string name="live_running">live — %1$s</string>
+    <string name="live_detecting">detecting</string>
+    <string name="live_silent">live — heard nothing yet</string>
+    <string name="meta_live">live session</string>
+    <string name="meta_file">%1$s · %2$s · decode %3$d ms · transcribe %4$d ms</string>
+    <string name="meta_local">processed on this device · nothing was uploaded</string>
+    <string name="preparing">Preparing…</string>
+    <string name="status_done">Done</string>
+    <string name="status_nothing">Nothing recognized — check the language and that the audio contains speech</string>
+    <string name="status_no_packs">No packs installed — tap Import models</string>
+    <string name="status_no_models">No models — import a .tzf pack and silero_vad.onnx</string>
+    <string name="status_no_vad">silero_vad.onnx is missing — the engine needs it</string>
+    <string name="status_models_ok">%1$s · VAD ok</string>
+    <string name="models_removed">Models removed</string>
+    <string name="error_prefix">Error: %1$s</string>
+    <string name="mic_denied">Microphone permission denied</string>
+    <string name="err_no_pack">No model pack installed</string>
+    <string name="err_session">The engine could not start the recognizer</string>
+    <string name="queued_toast">Added to the queue</string>
+    <string name="notification_denied">Allow notifications to see queue progress</string>
+
+    <!-- results -->
+    <string name="copied">Copied to the clipboard</string>
+    <string name="log_copied">Log copied to the clipboard</string>
+    <string name="saved">Saved</string>
+    <string name="imported">Imported %1$d file(s)</string>
+    <string name="nothing_to_save">Nothing to save</string>
+    <string name="nothing_to_share">Nothing to share</string>
+    <string name="share_transcript">Share transcript</string>
+    <string name="share_export">Share %1$s</string>
+
+    <!-- queue / notifications -->
+    <string name="channel_name">Transcription queue</string>
+    <string name="channel_description">Progress of long audio and video transcriptions</string>
+    <string name="ready_title">Transcript ready</string>
+    <string name="failed_title">Transcription failed</string>
+    <string name="queue_active">%1$d in the queue · %2$d done</string>
+    <string name="mode_fast">Fast</string>
+    <string name="mode_accurate">Accurate</string>
+    <string name="fast_label">Fast mode — greedy decode, skip silence</string>
+    <string name="fast_hint">Fast transcribes in one pass per window with no beam search; accurate uses a beam of 4 and shorter windows. Both run entirely on the device. The queue shows the measured realtime factor (×RTF).</string>
+    <string name="storage_hint">Queue and transcripts live in the app\'s private storage. A job keeps its plan and words after every segment, so a killed process resumes instead of starting over.</string>
+
+    <!-- keyboard -->
+    <string name="keyboard_disabled">Not enabled. Settings → System → Languages &amp; input → On-screen keyboard, enable “tinyasr voice keyboard”, then switch to it in any text field.</string>
+    <string name="keyboard_enabled">Enabled. Switch to it with the globe key in any text field.</string>
+    <string name="keyboard_security">Android shows a warning for third-party keyboards. This one has no network permission and never leaves the device.</string>
+    <string name="stt_hint">Choose tinyasr in the list. Being installed is not enough — it has to be selected.</string>
+    <string name="stt_manual">Open Settings → System → Languages → Speech and choose tinyasr</string>
+
+    <!-- IME -->
+    <string name="ime_talk">Tap to speak</string>
+    <string name="ime_talk_hint">Tap the microphone and speak — tap again to insert the words.</string>
+    <string name="ime_talking">Listening…</string>
+    <string name="ime_speak_now">Speak now</string>
+    <string name="ime_mic">Speak</string>
+    <string name="ime_keyboard_icon">Back to my keyboard</string>
+    <string name="ime_open_app">Open the app</string>
+    <string name="ime_again">Tap the mic to speak again</string>
+    <string name="ime_loading">Loading model…</string>
+    <string name="ime_no_model">No model yet — tap the gear to set it up</string>
+    <string name="ime_permission">Microphone permission needed — open the app</string>
+    <string name="ime_space">space</string>
+    <string name="ime_enter">enter</string>
+    <string name="ime_backspace">⌫</string>
+    <string name="ime_shift">⇧</string>
+    <string name="ime_symbols">\?123</string>
+    <string name="ime_letters">ABC</string>
+    <string name="ime_switch">⌨</string>
+    <string name="ime_hide">▾</string>
+    <string name="ime_keyboard_switch">ABC</string>
+    <string name="ime_language">Language</string>
+
+    <!-- keyboard corrections & modes -->
+    <string name="ime_undo">Undo the last insertion</string>
+    <string name="ime_delete_word">Delete the last word</string>
+    <string name="ime_continuous">Keep listening (hands-free)</string>
+    <string name="ime_undone">Removed</string>
+    <string name="ime_field_blocked">Voice input is off in this field (password or private)</string>
+
+    <!-- model downloads -->
+    <string name="section_downloads">Download model packs</string>
+    <string name="downloads_hint">Packs come from the project\'s releases. A download is checked against its size and SHA-256 before it is used, so a broken file never lands in the app.</string>
+    <string name="catalog_refresh">Refresh list</string>
+    <string name="catalog_loading">Fetching the model list…</string>
+    <string name="catalog_failed">Could not fetch the list: %1$s</string>
+    <string name="catalog_offline_build">This build has no network permission. Import a .tzf pack instead — see the README for links.</string>
+    <string name="catalog_empty">No packs published yet.</string>
+    <string name="download">Download</string>
+    <string name="download_progress">%1$s · %2$d%%</string>
+    <string name="download_done">%1$s installed</string>
+    <string name="download_failed">Could not download: %1$s</string>
+    <string name="installed">Installed</string>
+    <string name="catalog_url">Catalog URL</string>
+    <string name="catalog_url_hint">Leave empty for the built-in catalog; paste a mirror if you host packs elsewhere.</string>
+    <string name="catalog_url_saved">Catalog URL saved</string>
+
+    <!-- vocabulary -->
+    <string name="section_vocabulary">Vocabulary</string>
+    <string name="vocab_hint">One fix per line, as heard=wanted. Applies to dictation and transcripts.\nExample: tehran=Tehran</string>
+    <string name="save_vocab">Save vocabulary</string>
+    <string name="vocab_saved">Vocabulary saved</string>
+
+    <!-- setup / diagnostics -->
+    <string name="setup_title">Get the keyboard working</string>
+    <string name="setup_mic">Microphone permission</string>
+    <string name="setup_models">Model pack installed</string>
+    <string name="setup_ime">Keyboard enabled in Settings</string>
+    <string name="setup_selected">Keyboard selected</string>
+    <string name="test_field_hint">Try the keyboard here…</string>
+    <string name="diagnostics">Diagnostics</string>
+    <string name="battery_exempt">Keep running in the background</string>
+    <string name="battery_hint">Android may stop a long queue on some phones. Allowing this app to run without battery optimisation is what keeps hours of audio going.</string>
+    <string name="battery_already">Already allowed</string>
+    <string name="battery_denied">Allow it in the system dialog</string>
+
+    <!-- caption review -->
+    <string name="caption_hint">Tap a line to hear it in the original audio</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="no_audio">The original file is no longer available</string>
+
+    <!-- explainer -->
+    <string name="how_it_works">How it works</string>
+    <string name="about_text">
+        <b>Long files</b> — media is decoded to disk in a stream, then cut into silence-aligned windows. Memory stays small, so hours of audio are fine.\n
+        <b>Queue</b> — jobs run in a foreground service; progress lives in the notification. Leave the app; it keeps going.\n
+        <b>Captions</b> — word timings come from the engine, so SRT, word-level SRT, VTT and JSON all match the transcript.\n
+        <b>Voice keyboard</b> — enable it once, then dictate into any text field with live composing text.\n\n
+        No account, and no audio or text ever leaves this device. The network is used for one thing only: fetching model packs from the project\'s releases when you tap Download.
+    </string>
+</resources>

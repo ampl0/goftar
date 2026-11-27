@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Goftar mark: a microphone over a rising three-bar level meter, drawn to
+  survive the launcher's circle/squircle mask (everything sits inside the
+  central 72dp of the 108dp canvas).
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- microphone capsule -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,24
+            a10,10 0 0 1 10,10
+            v11
+            a10,10 0 0 1 -20,0
+            V34
+            a10,10 0 0 1 10,-10 z" />
+
+    <!-- cradle -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M37,45 v3 a17,17 0 0 0 34,0 v-3"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="4" />
+
+    <!-- stem + base -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M54,68 v8"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="4" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M44,80 h20"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="4" />
+</vector>

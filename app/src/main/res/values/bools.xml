@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The "full" flavor overrides this with true and declares INTERNET. -->
+<resources>
+    <bool name="network_downloads">false</bool>
+</resources>

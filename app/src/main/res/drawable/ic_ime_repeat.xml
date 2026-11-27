@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Continuous dictation: two arrows in a loop. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="@color/on_surface_muted">
+
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M7,7h10l-3,-3 1.4,-1.4L21,8l-5.6,5.4L14,12l3,-3H7a2,2 0 0 0 -2,2v2H3v-2a4,4 0 0 1 4,-4zM17,17H7l3,3 -1.4,1.4L3,16l5.6,-5.4L10,12l-3,3h10a2,2 0 0 0 2,-2v-2h2v2a4,4 0 0 1 -4,4z" />
+</vector>

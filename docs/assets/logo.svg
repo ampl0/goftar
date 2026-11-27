@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 108 108" role="img" aria-label="Goftar">
+  <rect width="108" height="108" rx="24" fill="#2E6BE6"/>
+  <!-- microphone capsule -->
+  <path d="M54 24a10 10 0 0 1 10 10v11a10 10 0 0 1-20 0V34a10 10 0 0 1 10-10z" fill="#ffffff"/>
+  <!-- cradle -->
+  <path d="M37 45v3a17 17 0 0 0 34 0v-3" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <!-- stem and base -->
+  <path d="M54 68v8" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M44 80h20" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Goftar's voice sheet: the status line with the arrow that leaves, one big
+     round microphone with the settings gear at its height, a waveform, and one
+     small row for correcting what was just inserted.
+
+     Nothing here closes the sheet by itself: after a take the words are in the
+     field and the mic is ready for the next sentence until the arrow is
+     tapped. start/end (not left/right) so the whole bar mirrors in RTL. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/surface"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingTop="4dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="10dp">
+
+    <!-- status + back arrow -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp">
+
+        <TextView
+            android:id="@+id/state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="48dp"
+            android:layout_marginEnd="48dp"
+            android:gravity="center"
+            android:maxLines="2"
+            android:textColor="@color/on_surface_muted"
+            android:textSize="15sp" />
+
+        <ImageButton
+            android:id="@+id/back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="end|center_vertical"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/ime_keyboard_icon"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_ime_back" />
+    </FrameLayout>
+
+    <!-- microphone, with the gear at its height like Google's sheet -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp">
+
+        <ImageButton
+            android:id="@+id/mic"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/bg_ime_mic"
+            android:contentDescription="@string/ime_mic"
+            android:padding="28dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_mic" />
+
+        <ImageButton
+            android:id="@+id/gear"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="end|center_vertical"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/ime_open_app"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_ime_gear" />
+    </FrameLayout>
+
+    <dev.goftar.app.WaveView
+        android:id="@+id/level"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_marginTop="8dp" />
+
+    <!-- correcting without leaving the sheet -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/undo"
+            android:layout_width="48dp"
+            android:layout_height="40dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/ime_undo"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_ime_undo" />
+
+        <ImageButton
+            android:id="@+id/delword"
+            android:layout_width="48dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="12dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/ime_delete_word"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_ime_delword" />
+
+        <ImageButton
+            android:id="@+id/cont"
+            android:layout_width="48dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="12dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/ime_continuous"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_ime_repeat" />
+    </LinearLayout>
+</LinearLayout>

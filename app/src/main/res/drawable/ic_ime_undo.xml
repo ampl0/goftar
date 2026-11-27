@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Undo: an arrow that turns back on itself. Auto-mirrored for RTL. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:autoMirrored="true"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="@color/on_surface_muted">
+
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M12,5V1L6,6l6,5V6.5c3.6,0 6.5,2.9 6.5,6.5S15.6,19.5 12,19.5c-1.8,0 -3.4,-0.7 -4.6,-1.9L5.9,19.1C7.5,20.7 9.6,21.7 12,21.7c4.8,0 8.7,-3.9 8.7,-8.7S16.8,5 12,5z" />
+</vector>

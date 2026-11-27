@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "updated": "2026-11-27",
+  "note": "Model packs for Goftar. Replace OWNER with the GitHub account that publishes the release assets (see docs/REPO_SETUP.md). An empty sha256 means 'not pinned': the download is then only size-checked.",
+  "packs": [
+    {
+      "name": "Persian (fa)",
+      "file": "fa.tzf",
+      "langs": "fa",
+      "size": 34619123,
+      "sha256": "",
+      "url": "https://github.com/OWNER/goftar/releases/download/models-v1/fa.tzf"
+    }
+  ],
+  "components": [
+    {
+      "name": "Silero VAD",
+      "file": "silero_vad.onnx",
+      "size": 2327524,
+      "sha256": "",
+      "url": "https://github.com/OWNER/goftar/releases/download/models-v1/silero_vad.onnx"
+    }
+  ]
+}

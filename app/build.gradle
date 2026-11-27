@@ -1,0 +1,79 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Release signing reads the keystore from the environment so no key material
+// ever lands in the repository. Without it, `assembleRelease` still builds —
+// it just produces an unsigned APK, which is what CI does before the secrets
+// are set up.
+def keystorePath = System.getenv("GOFTAR_KEYSTORE")
+
+android {
+    namespace 'dev.goftar.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "dev.goftar.app"
+        minSdk 23
+        targetSdk 34
+        versionCode 14
+        versionName "4.0"
+
+        ndk { abiFilters 'arm64-v8a' }
+    }
+
+    signingConfigs {
+        if (keystorePath != null) {
+            release {
+                storeFile file(keystorePath)
+                storePassword System.getenv("GOFTAR_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("GOFTAR_KEY_ALIAS") ?: "goftar"
+                keyPassword System.getenv("GOFTAR_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Debuggable stays off: a release build is what users install and
+            // what the update path depends on.
+            debuggable false
+            if (keystorePath != null) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    // Two builds, one code base:
+    //   full — catalog + download from the project's releases (INTERNET)
+    //   foss — no network permission at all; models are imported by hand
+    flavorDimensions "network"
+    productFlavors {
+        full {
+            dimension "network"
+            versionNameSuffix ""
+        }
+        foss {
+            dimension "network"
+            versionNameSuffix "-foss"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // libtinyasr_jni.so is prebuilt (engine + JNI bridge, arm64-v8a) and lives
+    // in src/main/jniLibs. No NDK/CMake step is needed for the app build.
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
+    lint {
+        abortOnError false
+    }
+}
