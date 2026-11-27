@@ -6,7 +6,24 @@
 <resources>
     <string name="app_name">گفتار</string>
     <string name="app_tagline">دیکتهٔ آفلاین، زیرنویس و کیبورد صوتی</string>
+    <string name="app_tagline_short">تبدیل گفتار به متن روی گوشی</string>
+    <string name="badge_on_device">روی گوشی</string>
     <string name="ime_name">کیبورد صوتی گفتار</string>
+
+    <!-- bottom bar -->
+    <string name="tab_transcribe">متن</string>
+    <string name="tab_queue">صف</string>
+    <string name="tab_keyboard">کیبورد</string>
+    <string name="tab_settings">تنظیمات</string>
+
+    <!-- hero -->
+    <string name="hero_label">یادداشت صوتی</string>
+    <string name="hero_title_idle">هر وقت آماده بودید</string>
+    <string name="hero_sub_idle">یادداشتی ضبط کنید یا یک فایل صدا یا ویدیو انتخاب کنید. همه‌چیز روی همین گوشی رونویسی می‌شود.</string>
+    <string name="hero_title_done">متن آماده است</string>
+    <string name="hero_title_live">در حال شنیدن</string>
+    <string name="hero_title_failed">این یکی انجام نشد</string>
+    <string name="file_short">فایل</string>
     <string name="ime_voice_subtype">ورودی صوتی</string>
 
     <!-- sections -->
@@ -14,9 +31,18 @@
     <string name="section_transcribe">افزودن صدا یا ویدیو</string>
     <string name="section_queue">صف</string>
     <string name="section_result">متن و زیرنویس</string>
+    <string name="section_captions">زیرنویس‌ها</string>
+    <string name="section_export">خروجی</string>
+    <string name="back">بازگشت</string>
     <string name="section_keyboard">کیبورد صوتی</string>
     <string name="section_dictation">موتور دیکتهٔ گوشی</string>
     <string name="section_settings">سرعت و حافظه</string>
+    <string name="section_speed">سرعت</string>
+    <string name="section_maintenance">نگهداری</string>
+    <string name="section_how_queue">صف چگونه کار می‌کند</string>
+    <string name="models_title">موتور با چه مدلی می‌شنود</string>
+    <string name="models_hint">هر بسته یک فایل .tzf است. این نسخه می‌تواند بسته‌ها را از بخش انتشار پروژه هم دانلود کند.</string>
+    <string name="keyboard_title">در هر برنامه‌ای دیکته کنید</string>
 
     <!-- actions -->
     <string name="audio_file">صدا / ویدیو</string>
@@ -151,6 +177,7 @@
     <string name="download_failed">دانلود نشد: %1$s</string>
     <string name="installed">نصب‌شده</string>
     <string name="catalog_url">نشانی فهرست</string>
+    <string name="catalog_url_example">https://…/model-catalog.json</string>
     <string name="catalog_url_hint">خالی بگذارید تا فهرست داخلی استفاده شود؛ اگر بسته‌ها را جای دیگری میزبانی می‌کنید نشانی را بچسبانید.</string>
     <string name="catalog_url_saved">نشانی فهرست ذخیره شد</string>
 

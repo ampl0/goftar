@@ -78,6 +78,12 @@ public class MainActivity extends Activity {
     private boolean populating;
     private String langsLoading;
 
+    private View[] pages;
+    private View[] navItems;
+    private TextView navQueueBadge;
+    private TextView heroTitle;
+    private int tab;
+
     private final Runnable onJobs = this::refreshAll;
 
     private String shownJobId;
@@ -107,6 +113,18 @@ public class MainActivity extends Activity {
         fastSwitch = findViewById(R.id.fastSwitch);
         rec = findViewById(R.id.rec);
         live = findViewById(R.id.live);
+        heroTitle = findViewById(R.id.heroTitle);
+        navQueueBadge = findViewById(R.id.navQueueBadge);
+
+        pages = new View[]{findViewById(R.id.pageTranscribe), findViewById(R.id.pageQueue),
+                findViewById(R.id.pageKeyboard), findViewById(R.id.pageSettings)};
+        navItems = new View[]{findViewById(R.id.navTranscribe), findViewById(R.id.navQueue),
+                findViewById(R.id.navKeyboard), findViewById(R.id.navSettings)};
+        for (int i = 0; i < navItems.length; i++) {
+            final int index = i;
+            navItems[i].setOnClickListener(v -> showTab(index));
+        }
+        showTab(prefs.tab());
 
         remoteBox = findViewById(R.id.remoteBox);
         remoteStatus = findViewById(R.id.remoteStatus);
@@ -181,6 +199,21 @@ public class MainActivity extends Activity {
         refreshImeStatus();
     }
 
+    /** Switches pages; the bottom bar only reflects the choice. */
+    private void showTab(int index) {
+        if (pages == null || navItems == null || index < 0 || index >= pages.length) {
+            return;
+        }
+        tab = index;
+        for (int i = 0; i < pages.length; i++) {
+            pages[i].setVisibility(i == index ? View.VISIBLE : View.GONE);
+            navItems[i].setSelected(i == index);
+        }
+        if (prefs != null) {
+            prefs.setTab(index);
+        }
+    }
+
     @Override
     protected void onDestroy() {
         JobEvents.remove(onJobs);
@@ -230,14 +263,41 @@ public class MainActivity extends Activity {
 
     private void enqueue(Uri uri, String name) {
         File pack = selectedPack();
+        if (pack == null || !ModelStore.hasVad(this)) {
+            if (ModelStore.hasBundled(this)) {
+                // First launch of the bundled build: the copy from assets is
+                // still running. Queue the file instead of dropping it.
+                status.setText(R.string.preparing);
+                new Thread(() -> {
+                    ModelStore.awaitBundled(20_000);
+                    runOnUiThread(() -> {
+                        refreshModels();
+                        enqueueNow(uri, name);
+                    });
+                }, "wait-bundled").start();
+                return;
+            }
+            int message = pack == null ? R.string.status_no_models : R.string.status_no_vad;
+            status.setText(message);
+            Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+            showTab(3);
+            return;
+        }
+        enqueueNow(uri, name);
+    }
+
+    private void enqueueNow(Uri uri, String name) {
+        File pack = selectedPack();
         if (pack == null) {
             status.setText(R.string.status_no_models);
             Toast.makeText(this, R.string.status_no_models, Toast.LENGTH_LONG).show();
+            showTab(3);
             return;
         }
         if (!ModelStore.hasVad(this)) {
             status.setText(R.string.status_no_vad);
             Toast.makeText(this, R.string.status_no_vad, Toast.LENGTH_LONG).show();
+            showTab(3);
             return;
         }
         Job job = JobStore.create(this, name, uri.toString(), pack.getAbsolutePath(),
@@ -250,6 +310,7 @@ public class MainActivity extends Activity {
         meta.setText("");
         status.setText(R.string.queued_toast);
         Toast.makeText(this, R.string.queued_toast, Toast.LENGTH_SHORT).show();
+        showTab(0);
         refreshJobs();
     }
 
@@ -607,6 +668,8 @@ public class MainActivity extends Activity {
         }
         queueEmpty.setVisibility(jobs.isEmpty() ? View.VISIBLE : View.GONE);
         queueSummary.setText(getString(R.string.queue_active, active, done));
+        updateQueueBadge(active);
+        updateHero(running, jobs);
 
         if (running != null) {
             prog.setVisibility(View.VISIBLE);
@@ -619,6 +682,11 @@ public class MainActivity extends Activity {
             status.setText(getString(R.string.transcribing));
         } else {
             prog.setVisibility(View.GONE);
+            if (!jobs.isEmpty()) {
+                status.setText(jobs.get(0).statusLine());
+            } else {
+                status.setText(R.string.hero_sub_idle);
+            }
             if (langCodes.size() <= 1 && !packs.isEmpty()) {
                 // The queue finished and the language list was skipped while
                 // the models were in use; load it now.
@@ -627,6 +695,38 @@ public class MainActivity extends Activity {
                     loadLangs(pack);
                 }
             }
+        }
+    }
+
+    private void updateQueueBadge(int active) {
+        if (navQueueBadge == null) {
+            return;
+        }
+        if (active > 0) {
+            navQueueBadge.setText(String.valueOf(active));
+            navQueueBadge.setVisibility(View.VISIBLE);
+        } else {
+            navQueueBadge.setVisibility(View.GONE);
+        }
+    }
+
+    /** The one line that tells you what the app is doing right now. */
+    private void updateHero(Job running, List<Job> jobs) {
+        if (heroTitle == null) {
+            return;
+        }
+        if (recorder != null && recorder.isRecording()) {
+            heroTitle.setText(R.string.recording);
+        } else if (liveSession != null) {
+            heroTitle.setText(R.string.hero_title_live);
+        } else if (running != null) {
+            heroTitle.setText(running.name);
+        } else if (!jobs.isEmpty() && Job.FAILED.equals(jobs.get(0).state)) {
+            heroTitle.setText(R.string.hero_title_failed);
+        } else if (!jobs.isEmpty() && Job.DONE.equals(jobs.get(0).state)) {
+            heroTitle.setText(R.string.hero_title_done);
+        } else {
+            heroTitle.setText(R.string.hero_title_idle);
         }
     }
 

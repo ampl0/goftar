@@ -6,12 +6,12 @@
     android:background="?android:attr/selectableItemBackground"
     android:gravity="top"
     android:orientation="horizontal"
-    android:paddingTop="5dp"
-    android:paddingBottom="5dp">
+    android:paddingTop="7dp"
+    android:paddingBottom="7dp">
 
     <TextView
         android:id="@+id/time"
-        android:layout_width="64dp"
+        android:layout_width="62dp"
         android:layout_height="wrap_content"
         android:fontFamily="monospace"
         android:textColor="@color/brand"
@@ -22,6 +22,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
+        android:lineSpacingMultiplier="1.25"
         android:textColor="@color/on_surface"
-        android:textSize="13sp" />
+        android:textSize="13.5sp" />
 </LinearLayout>

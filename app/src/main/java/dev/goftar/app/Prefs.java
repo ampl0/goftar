@@ -29,6 +29,7 @@ public final class Prefs {
     private static final String KEY_IME_CONTINUOUS = "ime_continuous";
     private static final String KEY_CATALOG = "catalog_url";
     private static final String KEY_REPLACEMENTS = "replacements";
+    private static final String KEY_TAB = "tab";
 
     private final SharedPreferences prefs;
 
@@ -198,5 +199,16 @@ public final class Prefs {
 
     public void setReplacements(String spec) {
         prefs.edit().putString(KEY_REPLACEMENTS, spec == null ? "" : spec).apply();
+    }
+
+    // --- navigation ----------------------------------------------------------
+
+    /** The page the home screen was on: 0 text, 1 queue, 2 keyboard, 3 settings. */
+    public int tab() {
+        return prefs.getInt(KEY_TAB, 0);
+    }
+
+    public void setTab(int index) {
+        prefs.edit().putInt(KEY_TAB, Math.max(0, Math.min(3, index))).apply();
     }
 }

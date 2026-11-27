@@ -83,6 +83,7 @@ public class JobActivity extends Activity {
         findViewById(R.id.deleteBtn).setOnClickListener(v -> confirmDelete());
         text.setOnClickListener(v -> copy());
         playBtn.setOnClickListener(v -> togglePlay());
+        findViewById(R.id.backBtn).setOnClickListener(v -> finish());
 
         JobEvents.add(onJobs);
         refresh();

@@ -1,0 +1,3 @@
+# Intermediate static libraries produced by scripts/build-engine.sh.
+# The final shared objects live in app/src/main/jniLibs/<abi>/ and are committed.
+prebuilt/

@@ -1,12 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  One palette for the whole app. Light values live here; values-night/colors.xml
+  overrides the same names so every screen follows the system theme without a
+  single duplicate layout.
+-->
 <resources>
-    <color name="brand">#2E6BE6</color>
-    <color name="brand_dark">#16307A</color>
-    <color name="brand_soft">#E8EFFC</color>
-    <color name="accent">#00B5A3</color>
+    <!-- brand -->
+    <color name="brand">#4F46E5</color>
+    <color name="brand_dark">#3730A3</color>
+    <color name="brand_deep">#1E1B4B</color>
+    <color name="brand_soft">#EEF0FF</color>
+    <color name="brand_soft_pressed">#E0E4FF</color>
+    <color name="accent">#0D9488</color>
+    <color name="accent_soft">#E6F7F5</color>
+
+    <!-- surfaces -->
     <color name="surface">#FFFFFF</color>
-    <color name="background">#F5F7FB</color>
-    <color name="on_surface">#0F172A</color>
-    <color name="on_surface_muted">#5B6472</color>
-    <color name="outline">#DCE3EF</color>
+    <color name="surface_alt">#F5F6FB</color>
+    <color name="background">#F7F8FC</color>
+    <color name="nav_bg">#FFFFFF</color>
+
+    <!-- text -->
+    <color name="on_surface">#111827</color>
+    <color name="on_surface_muted">#667085</color>
+    <color name="on_brand">#FFFFFF</color>
+    <color name="on_brand_muted">#D9DDFF</color>
+
+    <!-- lines -->
+    <color name="outline">#E4E7EC</color>
+    <color name="outline_strong">#D0D5DD</color>
+
+    <!-- states -->
+    <color name="danger">#D92D20</color>
+    <color name="danger_soft">#FEF3F2</color>
+    <color name="success">#067647</color>
+    <color name="success_soft">#ECFDF3</color>
+    <color name="warning">#B54708</color>
+
+    <!-- hero gradient -->
+    <color name="hero_start">#4F46E5</color>
+    <color name="hero_mid">#4338CA</color>
+    <color name="hero_end">#312E81</color>
+
+    <!-- translucent fills used on the gradient -->
+    <color name="hero_fill">#33FFFFFF</color>
+    <color name="hero_fill_pressed">#4DFFFFFF</color>
+    <color name="hero_track">#40FFFFFF</color>
+
+    <!-- keyboard -->
+    <color name="key_bg">#FFFFFF</color>
+    <color name="key_bg_pressed">#E9EBF5</color>
 </resources>

@@ -1,14 +1,16 @@
 package dev.goftar.app;
 
-import java.nio.ByteBuffer;
-
 /**
  * JNI bindings of the tinyasr C API.
  *
  * The native library is built from the engine's own source
- * (https://github.com/dkaraush/tinyasr, GPL-3.0-or-later) into
- * libtinyasr_jni.so. Unlike Telegram's libtmessages.so it has no JNI_OnLoad
- * that looks up Telegram classes, so it links into any app.
+ * (https://github.com/dkaraush/tinyasr, GPL-3.0-or-later) by
+ * scripts/build-engine.sh into libtinyasr_jni.so, for arm64-v8a and x86_64.
+ *
+ * The exported symbols carry this class's package on purpose: the bridge
+ * (app/src/main/cpp/tinyasr_jni.c) names them Java_dev_goftar_app_TinyAsr_*.
+ * A class in another package cannot see these natives — that mismatch is what
+ * made every engine call throw UnsatisfiedLinkError in 4.0.
  *
  * Every call for one models object must come from the same thread while a
  * session or file of it is running.
@@ -71,10 +73,5 @@ public final class TinyAsr {
     /** Convenience for a single language. */
     public static long load(String modelPath, String vadPath) {
         return nativeLoadPaths(modelPath, vadPath, 0);
-    }
-
-    /** Convenience that keeps the buffers alive as long as they are needed. */
-    public static long load(ByteBuffer model, ByteBuffer vad, int threads) {
-        return nativeLoadPaths(null, null, threads);
     }
 }

@@ -2,7 +2,24 @@
 <resources>
     <string name="app_name">Goftar</string>
     <string name="app_tagline">Offline dictation, captions and a voice keyboard</string>
+    <string name="app_tagline_short">On-device speech to text</string>
+    <string name="badge_on_device">ON DEVICE</string>
     <string name="ime_name">Goftar voice keyboard</string>
+
+    <!-- bottom bar -->
+    <string name="tab_transcribe">Text</string>
+    <string name="tab_queue">Queue</string>
+    <string name="tab_keyboard">Keyboard</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- hero -->
+    <string name="hero_label">Voice note</string>
+    <string name="hero_title_idle">Ready when you are</string>
+    <string name="hero_sub_idle">Record a note, or pick an audio or video file. Everything is transcribed on this phone.</string>
+    <string name="hero_title_done">Transcript ready</string>
+    <string name="hero_title_live">Listening live</string>
+    <string name="hero_title_failed">That one did not work</string>
+    <string name="file_short">File</string>
     <!-- Shown after the IME name in a keyboard's voice input list. -->
     <string name="ime_voice_subtype">voice input</string>
 
@@ -11,9 +28,18 @@
     <string name="section_transcribe">Add audio or video</string>
     <string name="section_queue">Queue</string>
     <string name="section_result">Transcript &amp; captions</string>
+    <string name="section_captions">Captions</string>
+    <string name="section_export">Export</string>
+    <string name="back">Back</string>
     <string name="section_keyboard">Voice keyboard</string>
     <string name="section_dictation">Phone dictation engine</string>
     <string name="section_settings">Speed &amp; storage</string>
+    <string name="section_speed">Speed</string>
+    <string name="section_maintenance">Maintenance</string>
+    <string name="section_how_queue">How the queue works</string>
+    <string name="models_title">What the engine listens in</string>
+    <string name="models_hint">A pack is a single .tzf file. This build can also download packs from the project\'s releases.</string>
+    <string name="keyboard_title">Dictate into any app</string>
 
     <!-- actions -->
     <string name="audio_file">Audio / video</string>
@@ -148,6 +174,7 @@
     <string name="download_failed">Could not download: %1$s</string>
     <string name="installed">Installed</string>
     <string name="catalog_url">Catalog URL</string>
+    <string name="catalog_url_example">https://…/model-catalog.json</string>
     <string name="catalog_url_hint">Leave empty for the built-in catalog; paste a mirror if you host packs elsewhere.</string>
     <string name="catalog_url_saved">Catalog URL saved</string>
 

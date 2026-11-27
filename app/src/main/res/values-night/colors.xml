@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark counterparts of values/colors.xml. Same names, calmer values. -->
+<resources>
+    <color name="brand">#8B93FF</color>
+    <color name="brand_dark">#6E76F0</color>
+    <color name="brand_deep">#0B0F1A</color>
+    <color name="brand_soft">#1E2340</color>
+    <color name="brand_soft_pressed">#272E52</color>
+    <color name="accent">#2DD4BF</color>
+    <color name="accent_soft">#10312E</color>
+
+    <color name="surface">#141A28</color>
+    <color name="surface_alt">#1B2233</color>
+    <color name="background">#0B0F1A</color>
+    <color name="nav_bg">#141A28</color>
+
+    <color name="on_surface">#ECF0FA</color>
+    <color name="on_surface_muted">#9AA4B8</color>
+    <color name="on_brand">#0B0F1A</color>
+    <color name="on_brand_muted">#C9CEFF</color>
+
+    <color name="outline">#26314A</color>
+    <color name="outline_strong">#33405C</color>
+
+    <color name="danger">#FF8A80</color>
+    <color name="danger_soft">#3A1D1B</color>
+    <color name="success">#6EE7B7</color>
+    <color name="success_soft">#0F2E24</color>
+    <color name="warning">#FDB022</color>
+
+    <color name="hero_start">#3B35A8</color>
+    <color name="hero_mid">#2C2A7A</color>
+    <color name="hero_end">#171640</color>
+
+    <color name="hero_fill">#33FFFFFF</color>
+    <color name="hero_fill_pressed">#4DFFFFFF</color>
+    <color name="hero_track">#40FFFFFF</color>
+
+    <color name="key_bg">#1B2233</color>
+    <color name="key_bg_pressed">#2A3350</color>
+</resources>

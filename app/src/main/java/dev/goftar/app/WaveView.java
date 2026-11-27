@@ -13,7 +13,6 @@ import android.view.View;
 public class WaveView extends View {
 
     private static final int BARS = 31;
-    private static final int COLOR = 0xFF2A6FDB;
 
     private final float[] levels = new float[BARS];
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -24,7 +23,7 @@ public class WaveView extends View {
 
     public WaveView(Context context, AttributeSet attrs) {
         super(context, attrs);
-        paint.setColor(COLOR);
+        paint.setColor(context.getColor(R.color.brand));
     }
 
     /** level is 0..1. */

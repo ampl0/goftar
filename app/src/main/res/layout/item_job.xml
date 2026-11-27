@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- One job in the queue: name, state, progress, and the two things you can
+     do to it (open the detail screen, cancel). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="6dp"
+    android:layout_marginTop="8dp"
     android:background="@drawable/bg_row"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="14dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -19,39 +21,40 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:ellipsize="middle"
+            android:fontFamily="sans-serif-medium"
             android:maxLines="1"
             android:textColor="@color/on_surface"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/openBtn"
-            style="@style/Button"
-            android:layout_width="wrap_content"
-            android:layout_height="34dp"
-            android:layout_marginTop="0dp"
-            android:minHeight="34dp"
-            android:text="@string/open"
-            android:textSize="11sp" />
+            android:textSize="14sp" />
 
         <Button
             android:id="@+id/cancelBtn"
-            style="@style/Button"
+            style="@style/Chip"
             android:layout_width="wrap_content"
-            android:layout_height="34dp"
-            android:layout_marginStart="6dp"
-            android:layout_marginTop="0dp"
-            android:minHeight="34dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="8dp"
+            android:minHeight="32dp"
             android:text="@string/cancel"
-            android:textSize="11sp"
+            android:textColor="@color/danger"
             android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/openBtn"
+            style="@style/IconButton"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="4dp"
+            android:contentDescription="@string/open"
+            android:padding="6dp"
+            android:src="@drawable/ic_chevron"
+            android:tint="@color/on_surface_muted" />
     </LinearLayout>
 
     <TextView
         android:id="@+id/status"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
+        android:layout_marginTop="3dp"
+        android:lineSpacingMultiplier="1.2"
         android:textColor="@color/on_surface_muted"
         android:textSize="12sp" />
 
@@ -59,7 +62,8 @@
         android:id="@+id/prog"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:max="100" />
+        android:layout_height="5dp"
+        android:layout_marginTop="10dp"
+        android:max="100"
+        android:progressDrawable="@drawable/progress_horizontal" />
 </LinearLayout>

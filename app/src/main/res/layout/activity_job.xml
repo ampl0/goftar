@@ -1,47 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- One job in detail: the transcript, the caption list that plays the source
+     audio, and the exports. Same card language as the home screen. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:background="@color/background"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:scrollbars="none">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingStart="16dp"
+        android:paddingTop="10dp"
         android:paddingEnd="16dp"
-        android:paddingTop="18dp"
-        android:paddingBottom="28dp">
+        android:paddingBottom="24dp">
 
-        <TextView
-            android:id="@+id/title"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/on_surface"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/backBtn"
+                style="@style/IconButton"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:contentDescription="@string/back"
+                android:padding="8dp"
+                android:src="@drawable/ic_ime_back"
+                android:tint="@color/on_surface" />
+
+            <TextView
+                android:id="@+id/title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:ellipsize="middle"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="2"
+                android:textColor="@color/on_surface"
+                android:textSize="18sp" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/status"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="6dp"
+            android:lineSpacingMultiplier="1.25"
             android:textColor="@color/on_surface_muted"
-            android:textSize="13sp" />
+            android:textSize="12.5sp" />
 
         <ProgressBar
             android:id="@+id/prog"
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="6dp"
             android:layout_marginTop="10dp"
-            android:max="100" />
+            android:max="100"
+            android:progressDrawable="@drawable/progress_horizontal" />
 
         <LinearLayout
             style="@style/Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp">
+            android:layout_marginTop="14dp">
 
             <TextView
                 style="@style/SectionLabel"
@@ -54,18 +82,19 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
+                android:lineSpacingMultiplier="1.45"
                 android:minHeight="80dp"
                 android:textColor="@color/on_surface"
                 android:textIsSelectable="true"
-                android:textSize="17sp" />
+                android:textSize="16.5sp" />
 
             <TextView
                 android:id="@+id/meta"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="12dp"
                 android:textColor="@color/on_surface_muted"
-                android:textSize="12sp" />
+                android:textSize="11.5sp" />
         </LinearLayout>
 
         <!-- caption review: tap a line to hear it -->
@@ -73,7 +102,7 @@
             style="@style/Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp">
+            android:layout_marginTop="14dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -82,21 +111,19 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    style="@style/SectionLabel"
+                    style="@style/CardTitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/section_result" />
+                    android:text="@string/section_captions" />
 
                 <Button
                     android:id="@+id/playBtn"
-                    style="@style/Button"
+                    style="@style/Chip"
                     android:layout_width="wrap_content"
-                    android:layout_height="36dp"
-                    android:layout_marginTop="0dp"
-                    android:minHeight="36dp"
-                    android:text="@string/play"
-                    android:textSize="11sp" />
+                    android:layout_height="34dp"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/play" />
             </LinearLayout>
 
             <TextView
@@ -112,103 +139,107 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:orientation="vertical" />
+        </LinearLayout>
 
-            <LinearLayout
+        <!-- exports -->
+        <LinearLayout
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp">
+
+            <TextView
+                style="@style/SectionLabel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="horizontal">
+                android:text="@string/section_export" />
 
-                <Button
-                    android:id="@+id/txtBtn"
-                    style="@style/Button"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="0dp"
-                    android:layout_weight="1"
-                    android:text="@string/export_txt"
-                    android:textSize="12sp" />
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:scrollbars="none">
 
-                <Button
-                    android:id="@+id/srtBtn"
-                    style="@style/Button"
-                    android:layout_width="0dp"
+                <LinearLayout
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:layout_marginTop="0dp"
-                    android:layout_weight="1"
-                    android:text="@string/export_srt"
-                    android:textSize="12sp" />
+                    android:orientation="horizontal">
 
-                <Button
-                    android:id="@+id/srtWordsBtn"
-                    style="@style/Button"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:layout_marginTop="0dp"
-                    android:layout_weight="1"
-                    android:text="@string/export_srt_words"
-                    android:textSize="12sp" />
+                    <Button
+                        android:id="@+id/txtBtn"
+                        style="@style/Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:text="@string/export_txt" />
 
-                <Button
-                    android:id="@+id/vttBtn"
-                    style="@style/Button"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:layout_marginTop="0dp"
-                    android:layout_weight="1"
-                    android:text="@string/export_vtt"
-                    android:textSize="12sp" />
+                    <Button
+                        android:id="@+id/srtBtn"
+                        style="@style/Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="6dp"
+                        android:text="@string/export_srt" />
 
-                <Button
-                    android:id="@+id/jsonBtn"
-                    style="@style/Button"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:layout_marginTop="0dp"
-                    android:layout_weight="1"
-                    android:text="@string/export_json"
-                    android:textSize="12sp" />
-            </LinearLayout>
+                    <Button
+                        android:id="@+id/srtWordsBtn"
+                        style="@style/Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="6dp"
+                        android:text="@string/export_srt_words" />
+
+                    <Button
+                        android:id="@+id/vttBtn"
+                        style="@style/Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="6dp"
+                        android:text="@string/export_vtt" />
+
+                    <Button
+                        android:id="@+id/jsonBtn"
+                        style="@style/Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="6dp"
+                        android:text="@string/export_json" />
+                </LinearLayout>
+            </HorizontalScrollView>
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="14dp"
             android:orientation="horizontal">
 
             <Button
                 android:id="@+id/shareBtn"
-                style="@style/Button"
+                style="@style/ButtonPrimary"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="0dp"
+                android:layout_height="48dp"
                 android:layout_weight="1"
                 android:text="@string/share" />
 
             <Button
                 android:id="@+id/retryBtn"
-                style="@style/Button"
+                style="@style/ButtonTonal"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:layout_marginStart="8dp"
-                android:layout_marginTop="0dp"
                 android:layout_weight="1"
-                android:text="@string/retry" />
+                android:text="@string/retry"
+                android:textSize="13sp" />
 
             <Button
                 android:id="@+id/deleteBtn"
-                style="@style/Button"
+                style="@style/ButtonOutline"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:layout_marginStart="8dp"
-                android:layout_marginTop="0dp"
                 android:layout_weight="1"
-                android:text="@string/delete" />
+                android:text="@string/delete"
+                android:textColor="@color/danger" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>
