@@ -61,7 +61,7 @@ public class MainActivity extends Activity {
     private TextView partial;
     private TextView meta;
     private TextView queueSummary;
-    private TextView queueEmpty;
+    private View queueEmpty;
     private TextView imeStatus;
     private ProgressBar prog;
     private LinearLayout queueBox;
