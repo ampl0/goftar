@@ -155,7 +155,7 @@
 
     <!-- vocabulary -->
     <string name="section_vocabulary">واژه‌نامه</string>
-    <string name="vocab_hint">در هر خط یک اصلاح، به شکل شنیده‌شده=درست. روی دیکته و متن‌ها اثر می‌گذارد.\nنمونه: tehran=تهران</string>
+    <string name="vocab_hint">در هر خط یک اصلاح، به شکل شنیده‌شده=درست. روی دیکته و خروجی متنی اثر می‌گذارد.\nنمونه: tehran=تهران</string>
     <string name="save_vocab">ذخیرهٔ واژه‌نامه</string>
     <string name="vocab_saved">واژه‌نامه ذخیره شد</string>
 

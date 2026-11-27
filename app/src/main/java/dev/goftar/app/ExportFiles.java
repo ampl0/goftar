@@ -65,7 +65,11 @@ public final class ExportFiles {
             case JSON:
                 return Captions.json(words);
             default:
-                return Captions.plain(words);
+                // The plain-text export is read by humans, so the user's own
+                // vocabulary applies; caption formats stay word-for-word so
+                // their timings still line up with the audio.
+                return PostProcess.applyReplacements(Captions.plain(words),
+                        new Prefs(context).replacements());
         }
     }
 

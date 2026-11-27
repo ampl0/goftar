@@ -33,3 +33,6 @@ ref-colab/
 # OS noise
 .DS_Store
 Thumbs.db
+
+# local install artifacts (CI attaches signed APKs to releases)
+dist/

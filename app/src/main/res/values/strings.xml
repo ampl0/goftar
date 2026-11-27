@@ -152,7 +152,7 @@
 
     <!-- vocabulary -->
     <string name="section_vocabulary">Vocabulary</string>
-    <string name="vocab_hint">One fix per line, as heard=wanted. Applies to dictation and transcripts.\nExample: tehran=Tehran</string>
+    <string name="vocab_hint">One fix per line, as heard=wanted. Applies to dictation and TXT exports.\nExample: tehran=Tehran</string>
     <string name="save_vocab">Save vocabulary</string>
     <string name="vocab_saved">Vocabulary saved</string>
 

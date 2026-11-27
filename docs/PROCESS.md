@@ -75,7 +75,7 @@ Recognizer output has no punctuation and no capitalization. Two cheap passes fix
 most of it: spoken commands (`comma`, `new line`, `ویرگول`, `خط جدید`) and
 sentence capitalization, then the user's own vocabulary (`heard=wanted`) for the
 names a model always gets wrong. All of it is string work, so it costs nothing
-and applies everywhere (keyboard, transcripts, exports).
+and applies to dictation and the plain-text export (caption formats stay word-for-word so their timings keep matching the audio).
 
 ## 8. Downloads must be verifiable, or they are a liability
 
