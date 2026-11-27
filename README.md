@@ -57,8 +57,11 @@ unverified.
 Goftar needs **arm64-v8a** and **Android 6.0 (API 23)** or newer, and it needs a
 model pack — the app ships none.
 
-1. Install `goftar-full-release.apk` (or `-foss` if you want a build that
-   literally cannot use the network).
+1. Install `goftar-full-4.0-debug.apk` (or `goftar-foss-4.0-debug.apk` if you
+   want a build that literally cannot use the network) from
+   [Releases](https://github.com/ampl0/goftar/releases/latest). These builds are
+   debug-signed previews until a release keystore is configured — see
+   [docs/REPO_SETUP.md](docs/REPO_SETUP.md).
 2. Open the app → **Download model packs** → download the Persian pack and the
    voice activity detector. (On `foss`, use **Import models** instead.)
 3. **Voice keyboard**: tap *Enable keyboard*, enable "Goftar voice keyboard",
