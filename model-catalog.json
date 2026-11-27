@@ -1,15 +1,31 @@
 {
   "version": 1,
   "updated": "2026-11-27",
-  "note": "Model packs for Goftar. Replace OWNER with the GitHub account that publishes the release assets (see docs/REPO_SETUP.md). An empty sha256 means 'not pinned': the download is then only size-checked.",
+  "note": "Model packs for Goftar. The files are the upstream tinyasr v2.1 release assets (same owner, GPL-3.0-or-later), so the catalog works without a separate models release. An empty sha256 means 'not pinned': the download is then only size-checked.",
   "packs": [
     {
       "name": "Persian (fa)",
       "file": "fa.tzf",
       "langs": "fa",
       "size": 34619123,
+      "sha256": "9611cbc97a151a205038d7dbb8062d1ad0c7844084706cd4eed804db2305422b",
+      "url": "https://github.com/ampl0/tinyasr/releases/download/v2.1/fa.tzf"
+    },
+    {
+      "name": "English (en)",
+      "file": "en.tzf",
+      "langs": "en",
+      "size": 35860640,
       "sha256": "",
-      "url": "https://github.com/OWNER/goftar/releases/download/models-v1/fa.tzf"
+      "url": "https://github.com/ampl0/tinyasr/releases/download/v2.1/en.tzf"
+    },
+    {
+      "name": "Spanish (es)",
+      "file": "es.tzf",
+      "langs": "es",
+      "size": 36923517,
+      "sha256": "",
+      "url": "https://github.com/ampl0/tinyasr/releases/download/v2.1/es.tzf"
     }
   ],
   "components": [
@@ -17,8 +33,8 @@
       "name": "Silero VAD",
       "file": "silero_vad.onnx",
       "size": 2327524,
-      "sha256": "",
-      "url": "https://github.com/OWNER/goftar/releases/download/models-v1/silero_vad.onnx"
+      "sha256": "1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3",
+      "url": "https://github.com/ampl0/tinyasr/releases/download/v2.1/silero_vad.onnx"
     }
   ]
 }

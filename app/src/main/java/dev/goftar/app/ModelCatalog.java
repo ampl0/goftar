@@ -40,7 +40,7 @@ public final class ModelCatalog {
      * creating your own fork — it is the only place the app knows where model
      * packs live.
      */
-    public static final String REPO = "OWNER/goftar";
+    public static final String REPO = "ampl0/goftar";
 
     /** Read with a plain GET so raw.githubusercontent.com works too. */
     public static final String DEFAULT_URL =
