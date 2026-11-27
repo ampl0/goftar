@@ -143,6 +143,7 @@
     <string name="catalog_loading">دریافت فهرست مدل‌ها…</string>
     <string name="catalog_failed">فهرست دریافت نشد: %1$s</string>
     <string name="catalog_offline_build">این نسخه اجازهٔ شبکه ندارد. بستهٔ .tzf را دستی وارد کنید — پیوندها در README هست.</string>
+    <string name="catalog_bundled">مدل فارسی و تشخیص‌گر گفتار در همین APK هست. نه دانلودی لازم است نه ورود دستی.</string>
     <string name="catalog_empty">هنوز بسته‌ای منتشر نشده است.</string>
     <string name="download">دانلود</string>
     <string name="download_progress">%1$s · %2$d%%</string>

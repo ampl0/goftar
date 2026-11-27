@@ -29,7 +29,7 @@ import java.util.zip.GZIPInputStream;
  * Owns the engine's model directory: {@code filesDir/tinyasr}.
  *
  * Files can arrive two ways:
- *  - bundled in assets/models (only in the "full" flavor), copied on first run;
+ *  - bundled in assets/models (only in the "bundled" flavor), copied on first run;
  *  - imported by the user through the storage picker (both flavors).
  *
  * Either way they end up as plain files in that directory, so a pack imported
@@ -44,6 +44,9 @@ public final class ModelStore {
 
     /** Set by the Application-less entry points before any load. */
     static File dirPath;
+
+    private static boolean bundledStarted;
+    private static volatile boolean bundledDone;
 
     private ModelStore() {
     }
@@ -97,7 +100,83 @@ public final class ModelStore {
         return n.endsWith(".tzf") || n.equals(VAD) || n.equals(LID);
     }
 
-    /** Copies whatever the "full" flavor ships; a no-op for the "core" flavor. */
+    // --- bundled packs -------------------------------------------------------
+
+    /** True when this build carries model files inside the APK. */
+    public static boolean hasBundled(Context context) {
+        try {
+            String[] names = context.getAssets().list("models");
+            return names != null && names.length > 0;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    /**
+     * Starts the one-time copy of the bundled packs on a background thread.
+     *
+     * The Application calls this, so the keyboard and the transcription
+     * services find the models already installed even when the main screen was
+     * never opened. Flavors without bundled files mark the step as done at
+     * once, which keeps {@link #awaitBundled(long)} free.
+     */
+    public static void startBundled(Context context) {
+        synchronized (ModelStore.class) {
+            if (bundledStarted) {
+                return;
+            }
+            bundledStarted = true;
+            final Context app = context.getApplicationContext();
+            if (!hasBundled(app)) {
+                bundledDone = true;
+                ModelStore.class.notifyAll();
+                return;
+            }
+            Thread t = new Thread(() -> {
+                try {
+                    installBundled(app);
+                } catch (IOException e) {
+                    Log.w(TAG, "bundled install failed", e);
+                } finally {
+                    synchronized (ModelStore.class) {
+                        bundledDone = true;
+                        ModelStore.class.notifyAll();
+                    }
+                }
+            }, "bundled-models");
+            t.setDaemon(true);
+            t.start();
+        }
+    }
+
+    /**
+     * Blocks until the bundled copy has finished, or the wait runs out. Call
+     * this from a worker thread only — the copy takes a second or two on first
+     * launch and nothing at all afterwards.
+     */
+    public static boolean awaitBundled(long millis) {
+        if (bundledDone) {
+            return true;
+        }
+        long deadline = System.currentTimeMillis() + millis;
+        synchronized (ModelStore.class) {
+            while (!bundledDone) {
+                long left = deadline - System.currentTimeMillis();
+                if (left <= 0) {
+                    return false;
+                }
+                try {
+                    ModelStore.class.wait(left);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    /** Copies whatever the "bundled" flavor ships; a no-op for the others. */
     public static void installBundled(Context context) throws IOException {
         String[] names;
         try {

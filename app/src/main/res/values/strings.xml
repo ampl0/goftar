@@ -140,6 +140,7 @@
     <string name="catalog_loading">Fetching the model list…</string>
     <string name="catalog_failed">Could not fetch the list: %1$s</string>
     <string name="catalog_offline_build">This build has no network permission. Import a .tzf pack instead — see the README for links.</string>
+    <string name="catalog_bundled">The Persian model and the voice activity detector are built into this APK. Nothing to download, nothing to import.</string>
     <string name="catalog_empty">No packs published yet.</string>
     <string name="download">Download</string>
     <string name="download_progress">%1$s · %2$d%%</string>

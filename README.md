@@ -48,7 +48,7 @@ unverified.
 
 ### Models
 - **Download** packs from GitHub Releases with the in-app catalog (size + SHA-256 checked before install), or **import** a `.tzf` by hand.
-- Two builds: `full` (catalog + download) and `foss` (no `INTERNET` permission at all).
+- Three builds: `bundled` (Persian pack inside the APK, zero setup), `full` (catalog + download) and `foss` (no `INTERNET` permission at all).
 
 ---
 
@@ -57,13 +57,21 @@ unverified.
 Goftar needs **arm64-v8a** and **Android 6.0 (API 23)** or newer, and it needs a
 model pack — the app ships none.
 
-1. Install `goftar-full-4.0-debug.apk` (or `goftar-foss-4.0-debug.apk` if you
-   want a build that literally cannot use the network) from
-   [Releases](https://github.com/ampl0/goftar/releases/latest). These builds are
-   debug-signed previews until a release keystore is configured — see
-   [docs/REPO_SETUP.md](docs/REPO_SETUP.md).
-2. Open the app → **Download model packs** → download the Persian pack and the
-   voice activity detector. (On `foss`, use **Import models** instead.)
+1. Install one of the APKs from
+   [Releases](https://github.com/ampl0/goftar/releases/latest):
+   - `goftar-bundled-4.1-debug.apk` — **works the moment it is installed**: the
+     Persian pack and the voice activity detector are inside the APK (~38 MB),
+     copied to app storage on first launch. No download, no import, and no
+     `INTERNET` permission.
+   - `goftar-full-4.1-debug.apk` — small build that downloads packs from the
+     in-app catalog.
+   - `goftar-foss-4.1-debug.apk` — small build with no `INTERNET` permission at
+     all; models are imported by hand.
+
+   These builds are debug-signed previews until a release keystore is
+   configured — see [docs/REPO_SETUP.md](docs/REPO_SETUP.md).
+2. Open the app. On **bundled** the Persian pack is already selected — skip to
+   step 3. On `full`, use **Download model packs**; on `foss`, **Import models**.
 3. **Voice keyboard**: tap *Enable keyboard*, enable "Goftar voice keyboard",
    then *Switch keyboard* and pick it. Try it in the test field on the same screen.
 

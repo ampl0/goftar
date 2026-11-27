@@ -154,6 +154,7 @@ public class MainActivity extends Activity {
         refreshImeStatus();
         requestPermissionsIfNeeded();
         loadCatalog();
+        refreshWhenBundled();
 
         String last = prefs.lastJobId();
         if (!last.isEmpty()) {
@@ -312,6 +313,23 @@ public class MainActivity extends Activity {
                     packs.get(selected).getName()));
         }
         updateSetup();
+    }
+
+    /**
+     * The bundled build unpacks its model on a background thread at process
+     * start, which is usually still running when the first frame is drawn.
+     * Repaint the model row once it lands so the screen does not claim the
+     * app needs a download.
+     */
+    private void refreshWhenBundled() {
+        if (!ModelStore.hasBundled(this) || !ModelStore.packs(this).isEmpty()) {
+            return;
+        }
+        new Thread(() -> {
+            if (ModelStore.awaitBundled(20_000)) {
+                runOnUiThread(this::refreshModels);
+            }
+        }, "bundled-refresh").start();
     }
 
     private File selectedPack() {
@@ -1108,6 +1126,11 @@ public class MainActivity extends Activity {
      */
     private void loadCatalog() {
         if (remoteStatus == null || remoteBox == null) {
+            return;
+        }
+        if (ModelStore.hasBundled(this)) {
+            remoteBox.removeAllViews();
+            remoteStatus.setText(R.string.catalog_bundled);
             return;
         }
         if (!getResources().getBoolean(R.bool.network_downloads)) {

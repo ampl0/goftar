@@ -149,6 +149,9 @@ public class TranscribeService extends Service {
         long startedAt = System.currentTimeMillis();
         runStartedAt = startedAt;
         try {
+            // A job can be queued seconds after install, before the bundled
+            // copy finishes; wait for it instead of failing the job.
+            ModelStore.awaitBundled(10_000);
             if (job.packPath == null || job.packPath.isEmpty()
                     || !new File(job.packPath).isFile()) {
                 throw new IllegalStateException("the model pack is no longer installed");

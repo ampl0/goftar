@@ -383,6 +383,9 @@ public class VoiceIme extends InputMethodService {
     }
 
     private boolean ensureModels() {
+        // Runs on the engine worker thread; the bundled pack is copied after
+        // process start, so give that copy a moment before reporting "no model".
+        ModelStore.awaitBundled(10_000);
         String packPath = prefs.imePack();
         File pack = packPath.isEmpty() ? null : new File(packPath);
         if (pack == null || !pack.isFile()) {

@@ -9,9 +9,19 @@ Goftar ships **no** model. It needs two files in `filesDir/tinyasr`:
 | `tinylid.bin` | Optional language identification model | no |
 
 Nothing else in the app knows where they came from. They can be downloaded
-(`full` build) or imported by hand (`full` and `foss`).
+(`full` build), imported by hand (`full` and `foss`), or already be there:
+`bundled` carries `fa.tzf` and `silero_vad.onnx` in `assets/models` and copies
+them into `filesDir/tinyasr` on first launch.
 
 ## Getting them onto the phone
+
+**Bundled**: the `bundled` flavor ships the Persian pack and the VAD inside the
+APK, stored uncompressed (`androidResources { noCompress += ["tzf", "onnx"] }`).
+`ModelStore.startBundled` runs from `Application.onCreate`, copies each file as
+`<name>.part` and renames it into place; the transcription service, the
+recognition service and the keyboard all call `ModelStore.awaitBundled` before
+they load the engine, so a job queued in the first second after install waits
+instead of failing. Nothing is copied again once the file is there.
 
 **In the app**: *Download model packs* → pick the pack → wait. Each download is
 written as `<name>.part`, size-checked, SHA-256-checked when the catalog pins a

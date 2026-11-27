@@ -106,6 +106,7 @@ public class TinyAsrRecognitionService extends RecognitionService {
             try {
                 engine.post(() -> {
                     try {
+                        ModelStore.awaitBundled(10_000);
                         File pack = firstPack();
                         if (pack == null || !ModelStore.hasVad(TinyAsrRecognitionService.this)) {
                             return;

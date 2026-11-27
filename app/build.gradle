@@ -16,8 +16,8 @@ android {
         applicationId "dev.goftar.app"
         minSdk 23
         targetSdk 34
-        versionCode 14
-        versionName "4.0"
+        versionCode 15
+        versionName "4.1"
 
         ndk { abiFilters 'arm64-v8a' }
     }
@@ -45,9 +45,11 @@ android {
         }
     }
 
-    // Two builds, one code base:
-    //   full — catalog + download from the project's releases (INTERNET)
-    //   foss — no network permission at all; models are imported by hand
+    // Three builds, one code base:
+    //   full    — catalog + download from the project's releases (INTERNET)
+    //   foss    — no network permission at all; models are imported by hand
+    //   bundled — no network permission at all; the Persian pack and the VAD
+    //             ship inside the APK, so it works the moment it is installed
     flavorDimensions "network"
     productFlavors {
         full {
@@ -58,6 +60,16 @@ android {
             dimension "network"
             versionNameSuffix "-foss"
         }
+        bundled {
+            dimension "network"
+            versionNameSuffix "-bundled"
+        }
+    }
+
+    androidResources {
+        // Model packs are already compressed archives: storing them keeps the
+        // first-run copy short and the file byte-identical to what was published.
+        noCompress += ["tzf", "onnx"]
     }
 
     compileOptions {
@@ -70,6 +82,14 @@ android {
     packaging {
         jniLibs {
             useLegacyPackaging = true
+        }
+    }
+
+    // The bundled flavor reads its pack straight out of assets/models. Nothing
+    // is added here for the other flavors, which ship no model files at all.
+    sourceSets {
+        bundled {
+            assets.srcDirs += ["src/bundled/assets"]
         }
     }
 

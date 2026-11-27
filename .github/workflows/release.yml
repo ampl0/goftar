@@ -1,6 +1,6 @@
 name: release
 
-# Builds signed APKs for both flavors and attaches them to a GitHub release.
+# Builds signed APKs for all three flavors and attaches them to a GitHub release.
 #
 # Required repository secrets (Settings → Secrets and variables → Actions):
 #   KEYSTORE_BASE64       base64 of the release keystore
@@ -44,13 +44,14 @@ jobs:
           GOFTAR_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           set -x
-          ./gradlew --no-daemon assembleFullRelease assembleFossRelease
+          ./gradlew --no-daemon assembleFullRelease assembleFossRelease assembleBundledRelease
 
       - name: Rename artifacts
         run: |
           mkdir -p out
           cp app/build/outputs/apk/full/release/app-full-release.apk out/goftar-full-${{ github.ref_name }}.apk || true
           cp app/build/outputs/apk/foss/release/app-foss-release.apk out/goftar-foss-${{ github.ref_name }}.apk || true
+          cp app/build/outputs/apk/bundled/release/app-bundled-release.apk out/goftar-bundled-${{ github.ref_name }}.apk || true
           (cd out && sha256sum *.apk > SHA256SUMS.txt || true)
 
       - name: Upload to release

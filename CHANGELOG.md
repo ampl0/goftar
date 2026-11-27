@@ -1,5 +1,17 @@
 # Changelog
 
+## 4.1 — a build that works out of the box
+
+- **New `bundled` flavor**: `fa.tzf` and `silero_vad.onnx` are inside the APK
+  (stored uncompressed) and copied into the app's storage on first launch, so
+  there is nothing to download and nothing to import. ~38 MB, and like `foss`
+  it declares no `INTERNET` permission.
+- The copy starts in `Application.onCreate`, and the transcription service, the
+  recognition service and the keyboard wait for it before loading the engine, so
+  a job queued seconds after install does not fail.
+- The model row says the pack is built in instead of offering a download.
+- Release workflow builds and attaches all three flavors.
+
 ## 4.0 — first public shape
 
 - **Rebrand**: the app is now *Goftar* (`dev.goftar.app`), with a new adaptive
