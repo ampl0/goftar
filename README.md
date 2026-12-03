@@ -25,6 +25,24 @@ unverified.
 
 ---
 
+## Demo
+
+<p align="center">
+  <a href="docs/assets/goftar-demo.mp4">
+    <img src="docs/assets/goftar-demo-poster.jpg" width="320" alt="Goftar voice keyboard demo — tap to play the video">
+  </a>
+  <br>
+  <a href="docs/assets/goftar-demo.mp4"><b>▶ Watch the demo (43 s, MP4)</b></a>
+</p>
+
+> **Thank you** to the [Persian TTS Telegram channel](https://t.me/persian_tts)
+> for [their post](https://t.me/persian_tts/29) that produced this demo video.
+>
+> 🙏 ممنون از کانال تلگرام [Persian TTS](https://t.me/persian_tts) بابت
+> [این پست](https://t.me/persian_tts/29) که این ویدیو را ساخت.
+
+---
+
 ## Features
 
 ### Transcription queue
