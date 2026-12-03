@@ -65,7 +65,7 @@ unverified.
 - Persian and English UI, following the system language, fully RTL-aware.
 
 ### Models
-- **Download** packs from GitHub Releases with the in-app catalog (size + SHA-256 checked before install), or **import** a `.tzf` by hand.
+- **Download** packs from GitHub Releases with the in-app catalog (size + SHA-256 checked before install), or **import** a `.tzf` by hand. The catalog includes [**Shenava Rizeh v1.5**](https://github.com/ampl0/goftar/releases/tag/models-v1), a fine-tuned Persian + English pack (34 MB) — see [Credits](#credits-and-licence).
 - Three builds: `bundled` (Persian pack inside the APK, zero setup), `full` (catalog + download) and `foss` (no `INTERNET` permission at all).
 
 ---
@@ -155,6 +155,7 @@ Gboard voice alternative · AVX-free ARM64 ASR
 ## Credits and licence
 
 - Engine: [tinyasr](https://github.com/ampl0/tinyasr) (GPL-3.0-or-later), the JNI bridge and prebuilt `libtinyasr_jni.so`.
+- Persian model pack: [**Shenava Rizeh v1.5**](https://huggingface.co/Reza2kn/Shenava-Rizeh-v1.5) by [Reza2kn](https://huggingface.co/Reza2kn) (GPL-3.0-or-later) — a 60M-parameter Zipformer2 fine-tune of tinyasr's `en-fa` model over ~149 hours of teacher-verified Persian speech. Published as the [`models-v1`](https://github.com/ampl0/goftar/releases/tag/models-v1) release.
 - Voice activity detection: [Silero VAD](https://github.com/snakers4/silero-vad) (MIT).
 - This app: **GPL-3.0-or-later**, see [LICENSE](LICENSE).
 

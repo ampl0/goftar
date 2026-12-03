@@ -1,8 +1,16 @@
 {
   "version": 1,
-  "updated": "2026-11-27",
-  "note": "Model packs for Goftar. The files are the upstream tinyasr v2.1 release assets (same owner, GPL-3.0-or-later), so the catalog works without a separate models release. An empty sha256 means 'not pinned': the download is then only size-checked.",
+  "updated": "2026-12-03",
+  "note": "Model packs for Goftar. Persian Shenava Rizeh v1.5 and the VAD are published from this repository's models-v1 release; the other packs are the upstream tinyasr v2.1 release assets. All are GPL-3.0-or-later. An empty sha256 means 'not pinned': the download is then only size-checked.",
   "packs": [
+    {
+      "name": "Persian — Shenava Rizeh v1.5 (fa, en)",
+      "file": "shenava-rizeh-v1.5.tzf",
+      "langs": "fa, en",
+      "size": 34619127,
+      "sha256": "e04254685527e8d8a708d0cfd2e0dc18d1a589a002e9beb898057c6904dfd78a",
+      "url": "https://github.com/ampl0/goftar/releases/download/models-v1/shenava-rizeh-v1.5.tzf"
+    },
     {
       "name": "Persian (fa)",
       "file": "fa.tzf",
@@ -32,9 +40,9 @@
     {
       "name": "Silero VAD",
       "file": "silero_vad.onnx",
-      "size": 2327524,
-      "sha256": "1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3",
-      "url": "https://github.com/ampl0/tinyasr/releases/download/v2.1/silero_vad.onnx"
+      "size": 2204103,
+      "sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+      "url": "https://github.com/ampl0/goftar/releases/download/models-v1/silero_vad.onnx"
     }
   ]
 }

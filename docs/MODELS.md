@@ -101,10 +101,16 @@ quantised format. Two practical routes:
 Either way the file is verified by magic bytes on import, so a wrong file fails
 loudly instead of crashing the engine.
 
+The catalog's **Shenava Rizeh v1.5** pack is a Persian + English fine-tune by
+[Reza2kn](https://huggingface.co/Reza2kn) published in this repository's
+[`models-v1`](https://github.com/ampl0/goftar/releases/tag/models-v1) release;
+see the credits in [README.md](../README.md#credits-and-licence).
+
 ## Storage cost
 
 | Pack | Size |
 |---|---|
+| Shenava Rizeh v1.5 `shenava-rizeh-v1.5.tzf` | ~33 MB |
 | Persian `fa.tzf` | ~33 MB |
 | `silero_vad.onnx` | ~2.2 MB |
 
